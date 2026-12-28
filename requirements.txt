@@ -1,0 +1,9 @@
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.4.2
+pandas==3.0.0
+matplotlib==3.10.8
+pillow==12.1.0
+scikit-learn==1.8.0
+kagglehub==1.0.3
+jupyterlab==4.4.7
