@@ -24,7 +24,7 @@ These are **validation results on 921 images, not final test results**. They com
 
 Each score is the best epoch on the same images used to compare the models, so the numbers are probably a little high.
 
-**The simple baseline beat my CNN.** The CNN is about 200 times smaller, averages each feature map down to one number, and was still improving slowly when training stopped. I haven't tested which of these explains the gap.
+**The simple baseline beat my CNN.** I don't know why yet. The two models differ in size, design and training length, and I haven't run experiments to separate those effects.
 
 ## Reducing data leakage
 
