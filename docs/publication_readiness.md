@@ -2,16 +2,16 @@
 
 Updated December 28, 2026.
 
-**Verdict:** ready to publish as work in progress once the AI assistance section in the README is written. The recorded results can't be reproduced exactly, and the README says so.
+**Verdict:** ready to publish as work in progress. The recorded results can't be reproduced exactly, and the README says so.
 
 | Issue | Priority | Status |
 |---|---|---|
 | Missing CNN setup cell | High | Restored |
-| Missing fine-tuning setup | High | Partly restored. The learning rate is unknown |
+| Missing fine-tuning setup | High | Restored. Learning rates come from session notes |
 | Possible patient overlap | High | Documented, not resolved |
 | Random seeds | Medium | Added for future runs only |
 | Sensitivity, specificity and confusion matrix | Medium | Planned in Unit 7 |
-| AI assistance statement | High | **Needed before publishing** |
+| AI assistance statement | High | Added to the README |
 | Final test score | Later | Not run, on purpose |
 
 ## Recorded results
@@ -35,17 +35,26 @@ Each one is labeled in the notebook and has no saved output. No original code or
 | 6 and 7 | `torch.manual_seed(42)` | The seed already used in notebook 5 |
 | 7 | `before_training` snapshot | The check after training uses it |
 | 7 | `finetune_epochs = 5` | The saved output shows 5 epochs |
-| 7 | `finetune_optimizer` | Partly assumed, see below |
+| 7 | `finetune_optimizer` | Session notes, see below |
 
-**Code test:** both notebooks were run from top to bottom on a small set of random images, with an untrained ResNet18 and placeholder learning rates. This only shows that the code runs. It says nothing about accuracy, and the real dataset was not used.
+**Code test:** both notebooks were run from top to bottom on a small set of random images, with an untrained ResNet18 and the learning rates listed below. This only shows that the code runs. It says nothing about accuracy, and the real dataset was not used.
 
-## What is unknown about fine-tuning
+## Fine-tuning settings
 
-**Known:** 5 epochs, training only `layer4` and `fc`.
+| Setting | Value | Source |
+|---|---|---|
+| Epochs | 5 | Saved notebook output |
+| Batch size | 32 | Notebook code |
+| Loss | `BCEWithLogitsLoss` | Notebook code |
+| Trained layers | `layer4` and `fc` | Notebook check and saved weights |
+| BatchNorm averages | Kept fixed | Notebook code and saved weights |
+| Optimizer | Adam | Session notes |
+| `layer4` learning rate | 1e-5 | Session notes |
+| `fc` learning rate | 1e-4 | Session notes |
 
-**Not recorded:** the optimizer type and learning rate.
+The session notes are the author's record of earlier LungScan development sessions. They have not been checked against Jupyter history.
 
-**What the saved models suggest:** `layer4` weights moved by a median of about 0.0002 and `fc` weights by about 0.001. That could mean `fc` had a higher learning rate, but it isn't proof. Notebook 7 therefore stops until both rates are filled in.
+**Consistency check:** `layer4` weights moved by a median of about 0.0002 and `fc` weights by about 0.001. Over 600 steps, Adam at these rates would move a weight by at most roughly 0.006 and 0.06. The largest changes were 0.002 and 0.011, so the settings fit. Other settings could fit too.
 
 ## Patient separation: not confirmed
 
