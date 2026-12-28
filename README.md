@@ -12,7 +12,7 @@ I'm building this project to learn deep learning from the ground up, starting wi
 
 ## Results so far
 
-These are **validation results on 921 images, not final test results**.
+These are **validation results on 921 images, not final test results**. They come from the original runs, made before the setup cells and random seeds below were added. Any later run will be reported separately.
 
 | Model | Trainable parameters | Best validation accuracy | Images wrong |
 |---|---|---|---|
@@ -26,7 +26,7 @@ Each score is the best epoch on the same images used to compare the models, so t
 
 **The simple baseline beat my CNN.** The CNN is about 200 times smaller, averages each feature map down to one number, and was still improving slowly when training stopped. I haven't tested which of these explains the gap.
 
-## Finding the data leak
+## Reducing data leakage
 
 The [dataset](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia) contains several X-rays with the same patient label. A random split could put one patient in both training and validation, and the model could score well by recognizing the patient.
 
@@ -41,7 +41,9 @@ The [dataset](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneum
 | Validation | 921 | 279 | 642 |
 | Test (not scored yet) | 624 | 234 | 390 |
 
-No group ID appears in more than one split. The dataset's own validation folder has only 16 images, so I made a new one.
+No group ID appears in more than one split. **That doesn't prove the patients are separate**, because the IDs come from filenames and the dataset doesn't confirm what they mean. For example, `IM-0115` and `NORMAL2-IM-0115` count as different groups here but could be the same person. If matching numbers do mean the same patient, 75 numbers appear in both training and validation, and the scores could be too high.
+
+The dataset's own validation folder has only 16 images, so I made a new one.
 
 ## Notebooks
 
@@ -66,7 +68,7 @@ No group ID appears in more than one split. The dataset's own validation folder 
 - **Accuracy hides the type of mistake.** I still need sensitivity, specificity and a confusion matrix.
 - **One split, one run per model.** Small gaps, such as 95.55% against 95.87%, don't mean much.
 - **Unequal training.** The CNN ran for 10 epochs and the other models for 5 per stage.
-- **Patient IDs come from filenames.** The dataset doesn't confirm them, so some hidden overlap is possible.
+- **Patient separation isn't confirmed.** See "Reducing data leakage" above.
 - **One hospital, young children.** Results may not hold for adults or other hospitals.
 - **Possible shortcuts.** The model may be using markers or image quality instead of the lungs.
 
@@ -82,14 +84,20 @@ cd notebooks && jupyter lab
 
 `kagglehub` downloads the dataset the first time. X-rays and model weights aren't stored here.
 
-**Known issue:** notebooks 6 and 7 show real results but don't yet run from top to bottom. A few setup cells were changed or removed during experiments. See the [readiness report](docs/publication_readiness.md).
+**Before rerunning:** some setup cells in notebooks 6 and 7 were lost during experiments. I restored them and marked each one as added later.
+
+- The original fine-tuning learning rate wasn't recorded, so notebook 7 stops and asks for one.
+- The recorded CNN and ResNet18 runs had no random seed. The seeds I added help future runs but can't recreate the old numbers.
+
+The [readiness report](docs/publication_readiness.md) has the details.
 
 ## Next
 
-1. Make notebooks 6 and 7 run cleanly with a fixed random seed
-2. Add sensitivity, specificity and a confusion matrix
-3. Check what the model looks at with Grad-CAM
-4. Choose the final model, then score the test set once
+1. Rerun the CNN and ResNet18 with seeds and report those results separately
+2. Group matching `IM` numbers together, split again and see if the scores change
+3. Add sensitivity, specificity and a confusion matrix
+4. Check what the model looks at with Grad-CAM
+5. Choose the final model, then score the test set once
 
 ## AI assistance
 
