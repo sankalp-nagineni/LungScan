@@ -59,7 +59,7 @@ The dataset's own validation folder has only 16 images, so I made a new one.
 
 ## Choices I made
 
-- **Freeze first, then fine-tune.** With ResNet18 frozen, only 513 parameters are trained. Unfreezing its last block cut the errors from 41 to 21.
+- **Freeze first, then fine-tune gently.** With ResNet18 frozen, only 513 parameters are trained. Unfreezing its last block, with a learning rate ten times lower than the final layer's, cut the errors from 41 to 21.
 - **Keep BatchNorm fixed.** Its running averages stay at their pretrained values during fine-tuning.
 - **Check each stage.** The notebooks test output shapes, gradients and parameter counts, and confirm that validation doesn't change the model.
 
@@ -82,11 +82,11 @@ pip install -r requirements.txt
 cd notebooks && jupyter lab
 ```
 
-`kagglehub` downloads the dataset the first time. X-rays and model weights aren't stored here.
+`kagglehub` downloads the dataset the first time. X-rays and model weights aren't stored here. Run notebook 6 before notebook 7, because it saves the split file that notebook 7 needs.
 
 **Before rerunning:** some setup cells in notebooks 6 and 7 were lost during experiments. I restored them and marked each one as added later.
 
-- The original fine-tuning learning rate wasn't recorded, so notebook 7 stops and asks for one.
+- The fine-tuning learning rates (1e-5 for `layer4`, 1e-4 for the final layer) come from my earlier session notes, not from the saved notebook.
 - The recorded CNN and ResNet18 runs had no random seed. The seeds I added help future runs but can't recreate the old numbers.
 
 The [readiness report](docs/publication_readiness.md) has the details.
@@ -99,10 +99,10 @@ The [readiness report](docs/publication_readiness.md) has the details.
 4. Check what the model looks at with Grad-CAM
 5. Choose the final model, then score the test set once
 
-## AI assistance
-
-**[CONFIRM BEFORE PUBLISHING: describe which code or explanations came from AI tools and which parts you wrote yourself.]**
-
 ## Data credit
 
 Chest X-ray images: Kermany, Zhang and Goldbaum (2018), [Mendeley Data](https://data.mendeley.com/datasets/rscbjbr9sj/2), licensed under CC BY 4.0. Notebook 2 shows one image, at its original size and resized.
+
+---
+
+Developed as a self-directed deep learning project with AI-assisted learning, implementation, debugging, verification and repository documentation.
