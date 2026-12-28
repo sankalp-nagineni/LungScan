@@ -1,0 +1,20 @@
+# Data (downloaded by kagglehub) and generated split file with local paths
+data/
+chest_xray/
+notebooks/dataset_splits.json
+
+# Model weights
+*.pth
+*.pt
+*.ckpt
+
+# Credentials
+.env
+kaggle.json
+
+# Python, Jupyter and macOS
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
