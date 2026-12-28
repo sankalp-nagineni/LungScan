@@ -1,0 +1,21 @@
+model,epoch,train_loss,train_accuracy_pct,val_loss,val_accuracy_pct
+Fully connected baseline,1,0.4408,90.96,0.2092,94.03
+Fully connected baseline,2,0.1568,95.36,0.1832,94.46
+Fully connected baseline,3,0.1340,95.31,0.2446,91.86
+Fully connected baseline,4,0.1043,95.99,0.2580,93.27
+Fully connected baseline,5,0.0802,97.24,0.1173,95.87
+Custom CNN,6,0.2934,87.60,0.2595,89.58
+Custom CNN,7,0.2857,87.60,0.2870,87.84
+Custom CNN,8,0.2708,88.56,0.3314,85.99
+Custom CNN,9,0.2537,89.21,0.2390,90.34
+Custom CNN,10,0.2452,89.68,0.2517,89.25
+Frozen ResNet18,1,0.2655,90.78,0.1686,94.57
+Frozen ResNet18,2,0.1488,94.79,0.1367,94.68
+Frozen ResNet18,3,0.1257,95.52,0.1208,95.33
+Frozen ResNet18,4,0.1130,95.99,0.1211,95.33
+Frozen ResNet18,5,0.1066,96.22,0.1154,95.55
+Fine-tuned ResNet18,1,0.0762,97.39,0.0665,97.29
+Fine-tuned ResNet18,2,0.0401,98.54,0.0667,97.72
+Fine-tuned ResNet18,3,0.0220,99.40,0.0486,97.72
+Fine-tuned ResNet18,4,0.0149,99.61,0.0815,97.18
+Fine-tuned ResNet18,5,0.0075,99.92,0.0617,97.72
