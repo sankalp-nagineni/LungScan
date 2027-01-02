@@ -16,5 +16,13 @@ kaggle.json
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+.venv-api/
 venv/
 .DS_Store
+
+# Python test cache
+.pytest_cache/
+
+# Unpublished drafts
+inference_draft.ipynb
+notebooks/demo_samples.json
