@@ -1,3 +1,5 @@
+> **Superseded on January 2, 2027.** This report describes the project on December 28, before the leakage investigation, retraining and test evaluation. See [REPORT.md](REPORT.md) and [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the current state.
+
 # Publication readiness report
 
 Updated December 28, 2026.
