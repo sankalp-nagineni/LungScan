@@ -1,0 +1,22 @@
+[
+    {
+        "path": "train/NORMAL/IM-0119-0001.jpeg",
+        "label": 0
+    },
+    {
+        "path": "train/NORMAL/IM-0122-0001.jpeg",
+        "label": 0
+    },
+    {
+        "path": "train/NORMAL/IM-0151-0001.jpeg",
+        "label": 0
+    },
+    {
+        "path": "train/NORMAL/IM-0152-0001.jpeg",
+        "label": 0
+    },
+    {
+        "path": "train/NORMAL/IM-0154-0001.jpeg",
+        "label": 0
+    }
+]
